@@ -26,13 +26,25 @@ $('f').onsubmit=function(e){e.preventDefault();var a=load();
  save(a);cloudSave(r);toast(editing?'تم تحديث اليومية ✔':'تم حفظ اليومية ✔');resetForm();render();show('list')};
 function filtered(){var a=load(),p=$('fp').value,s=$('fs').value,f=$('ff').value,t=$('ft').value,q=$('q').value.trim();
  return a.filter(function(r){return(!p||r.project==p)&&(!s||r.status==s)&&(!f||r.date>=f)&&(!t||r.date<=t)&&(!q||((r.work||'')+(r.notes||'')+r.project+(r.sup||'')).indexOf(q)>-1)}).sort(function(x,y){return y.date.localeCompare(x.date)||y.id-x.id})}
-function render(){var all=load(),a=filtered();
+function charts(all){var now=new Date(),M=[],i;
+ for(i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);M.push({k:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),l:d.toLocaleDateString('ar-EG',{month:'short'}),v:0})}
+ all.forEach(function(r){var k=(r.date||'').slice(0,7);M.forEach(function(m){if(m.k==k)m.v+=tot(r)})});
+ var mx=Math.max.apply(null,M.map(function(m){return m.v}).concat([1])),s='<svg viewBox="0 0 300 150" class="bars">';
+ M.forEach(function(m,j){var h=Math.max(m.v?4:2,m.v/mx*110),x=j*50+10;s+='<rect class="bb" x="'+x+'" y="'+(120-h)+'" width="30" height="'+h+'" rx="'+Math.min(8,h/2)+'" style="animation-delay:'+(j*70)+'ms"/><text x="'+(x+15)+'" y="141" text-anchor="middle">'+m.l+'</text>'});
+ $('barC').innerHTML=s+'</svg>';
+ var w=0,mt=0,e=0;all.forEach(function(r){w+=n(r.wages);mt+=n(r.materials);e+=n(r.equip)});
+ var V=[w,mt,e],L=['أجور العمالة','مواد','معدات ونقل'],C=['#fb923c','#f43f5e','#fbbf24'],T=w+mt+e,R=44,CI=2*Math.PI*R,off=0;
+ var ds='<div class="donw"><svg viewBox="0 0 120 120" class="don"><circle cx="60" cy="60" r="'+R+'" fill="none" stroke="#ffffff14" stroke-width="16"/>';
+ if(T)V.forEach(function(v,j){if(!v)return;var len=v/T*CI;ds+='<circle cx="60" cy="60" r="'+R+'" fill="none" stroke="'+C[j]+'" stroke-width="16" stroke-dasharray="'+len+' '+(CI-len)+'" stroke-dashoffset="'+(-off)+'" transform="rotate(-90 60 60)"/>';off+=len});
+ ds+='<text x="60" y="66" text-anchor="middle" class="dt">'+(T?Math.round(w/T*100)+'%':'0%')+'</text></svg><ul class="leg">'+L.map(function(x,j){return'<li><i style="background:'+C[j]+'"></i>'+x+' <b>'+fmt(V[j])+'</b></li>'}).join('')+'</ul></div>';
+ $('donC').innerHTML=ds}
+function render(){var all=load(),a=filtered();charts(all);
  var ps=[];all.forEach(function(r){if(ps.indexOf(r.project)<0)ps.push(r.project)});
  $('plist').innerHTML=ps.map(function(p){return'<option value="'+esc(p)+'">'}).join('');
  var cur=$('fp').value;$('fp').innerHTML='<option value="">كل المشاريع</option>'+ps.map(function(p){return'<option>'+esc(p)+'</option>'}).join('');$('fp').value=cur;
  var tw=0,tm=0,te=0,hr=0;all.forEach(function(r){tw+=n(r.wages);tm+=n(r.materials);te+=n(r.equip);hr+=n(r.workers)*n(r.hours)});
  var cs=['#d97706','#2563eb','#059669','#7c3aed','#dc2626','#0891b2','#db2777'];
- $('cards').innerHTML=[[all.length,'عدد اليوميات'],[ps.length,'عدد المشاريع'],[fmt(tw),'إجمالي الأجور'],[fmt(tm),'إجمالي المواد'],[fmt(te),'معدات ونقل'],[fmt(tw+tm+te),'إجمالي المصروفات'],[fmt(hr),'ساعات عمل (عامل×ساعة)']].map(function(c,i){return'<div class="card" style="--c:'+cs[i]+'"><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join('');
+ $('cards').innerHTML=[[all.length,'عدد اليوميات'],[ps.length,'عدد المشاريع'],[fmt(tw),'إجمالي الأجور'],[fmt(tm),'إجمالي المواد'],[fmt(te),'معدات ونقل'],[fmt(tw+tm+te),'إجمالي المصروفات'],[fmt(hr),'ساعات عمل (عامل×ساعة)']].map(function(c,i){return'<div class="card" style="--c:'+cs[i]+'"><em>'+['📋','🏗️','👷','🧱','🚚','💰','⏱️'][i]+'</em><b>'+c[0]+'</b><span>'+c[1]+'</span></div>'}).join('');
  var rec=all.slice().sort(function(x,y){return y.date.localeCompare(x.date)||y.id-x.id}).slice(0,6);
  $('recent').innerHTML=rec.length?rec.map(function(r){return'<tr><td>'+r.date+'</td><td>'+esc(r.project)+'</td><td>'+r.workers+'</td><td><b>'+fmt(tot(r))+'</b></td><td><span class="tag '+esc(r.status)+'">'+esc(r.status)+'</span></td></tr>'}).join(''):'<tr><td colspan="5">لا توجد يوميات بعد.</td></tr>';
  $('tbl').tBodies[0].innerHTML=a.length?a.map(function(r){return'<tr><td>'+r.date+'</td><td>'+esc(r.project)+(r.sup?'<br><small>'+esc(r.sup)+'</small>':'')+'</td><td>'+r.workers+'</td><td>'+r.hours+'</td><td>'+fmt(r.wages)+'</td><td>'+fmt(r.materials)+'</td><td>'+fmt(r.equip)+'</td><td><b>'+fmt(tot(r))+'</b></td><td><span class="tag '+esc(r.status)+'">'+esc(r.status)+'</span></td><td>'+esc(r.work)+(r.notes?'<br><small>'+esc(r.notes)+'</small>':'')+'</td><td><button class="rb" data-e="'+r.id+'">تعديل</button><button class="rb d" data-id="'+r.id+'">حذف</button></td></tr>'}).join(''):'<tr><td colspan="11">لا توجد يوميات.</td></tr>';
