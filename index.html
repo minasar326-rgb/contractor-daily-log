@@ -1,25 +1,55 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>نظام يوميات شركة المقاولات</title>
+<title>استوديو اليوميات | نظام يوميات شركة المقاولات</title>
 <link rel="stylesheet" href="style.css"></head><body>
-<header><h1>🏗️ نظام يوميات شركة المقاولات</h1><div class="hbtns"><button id="exp">تصدير Excel/CSV</button><button id="prt">طباعة</button></div></header>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="top">
+ <div class="brand"><div class="logo">🏗️</div><div><h1>استوديو اليوميات</h1><p>سجّل يوميات مواقع العمل وتابع المصروفات لحظة بلحظة</p></div></div>
+ <div class="hbtns"><span id="sync" class="pill">● محلي</span><button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button></div>
+</header>
+<nav class="tabs"><button class="on" data-t="dash">لوحة التحكم</button><button data-t="add" id="tabAdd">+ يومية جديدة</button><button data-t="list">اليوميات</button><button data-t="rep">التقارير</button></nav>
 <main>
-<section class="cards" id="cards"></section>
-<section class="box"><h2>إضافة يومية</h2>
-<form id="f"><div class="grid">
-<div><label>التاريخ</label><input type="date" id="date" required></div>
-<div><label>المشروع / الموقع</label><input id="project" list="plist" required placeholder="مثال: عمارة الحي الثالث"></div><datalist id="plist"></datalist>
-<div><label>عدد العمال</label><input type="number" id="workers" min="0" value="0"></div>
-<div><label>ساعات العمل</label><input type="number" id="hours" min="0" step="0.5" value="8"></div>
-<div><label>أجور العمالة</label><input type="number" id="wages" min="0" step="any" value="0"></div>
-<div><label>مصروفات مواد ومعدات</label><input type="number" id="materials" min="0" step="any" value="0"></div>
-<div><label>الحالة</label><select id="status"><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select></div>
-<div class="full"><label>وصف العمل المنفذ</label><textarea id="work" required></textarea></div>
-<div class="full"><label>ملاحظات</label><input id="notes"></div></div>
-<div class="act"><button class="btn">حفظ اليومية</button></div></form></section>
-<section class="box"><h2>اليوميات</h2>
-<div class="filters"><select id="fp"><option value="">كل المشاريع</option></select><input type="date" id="ff"><input type="date" id="ft"><input id="q" placeholder="بحث..."></div>
-<div class="scroll"><table id="tbl"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الساعات</th><th>الأجور</th><th>المواد</th><th>الإجمالي</th><th>الحالة</th><th>العمل</th><th></th></tr></thead><tbody></tbody></table></div></section>
-<section class="box"><h2>ملخص حسب المشروع</h2><div id="sum"></div></section>
+<section id="dash" class="pane">
+ <div class="hero"><div><h2>أهلاً بك 👷</h2><p>سجّل عمال الموقع وساعات العمل والأجور والمواد، وشوف إجمالي كل مشروع في ثواني. بياناتك تتزامن على كل أجهزتك.</p><button class="btn light" id="heroBtn">+ تسجيل يومية جديدة</button></div></div>
+ <div class="stats" id="cards"></div>
+ <h3 class="h3">أحدث اليوميات</h3><div class="panel scroll"><table class="lt"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recent"></tbody></table></div>
+</section>
+<section id="add" class="pane" hidden>
+ <div class="panel"><h3 id="fTitle">تسجيل يومية</h3>
+ <form id="f"><div class="grid">
+ <div><label>التاريخ *</label><input type="date" id="date" required></div>
+ <div><label>المشروع / الموقع *</label><input id="project" list="plist" required placeholder="مثال: عمارة الحي الثالث"></div><datalist id="plist"></datalist>
+ <div><label>اسم المشرف</label><input id="sup" placeholder="اختياري"></div>
+ <div><label>عدد العمال</label><input type="number" id="workers" min="0" value="0" inputmode="numeric"></div>
+ <div><label>ساعات العمل</label><input type="number" id="hours" min="0" step="0.5" value="8" inputmode="decimal"></div>
+ <div><label>الحالة</label><select id="status"><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select></div>
+ <div><label>أجور العمالة</label><input type="number" id="wages" min="0" step="any" value="0" inputmode="decimal"></div>
+ <div><label>مصروفات مواد</label><input type="number" id="materials" min="0" step="any" value="0" inputmode="decimal"></div>
+ <div><label>معدات / نقل</label><input type="number" id="equip" min="0" step="any" value="0" inputmode="decimal"></div>
+ <div class="full"><label>وصف العمل المنفذ *</label><textarea id="work" required rows="3"></textarea></div>
+ <div class="full"><label>ملاحظات</label><input id="notes"></div></div>
+ <div class="act"><button class="btn" id="saveBtn">💾 حفظ اليومية</button><button type="button" class="btn alt" id="cancelBtn" hidden>إلغاء التعديل</button></div></form></div>
+</section>
+<section id="list" class="pane" hidden>
+ <div class="panel"><div class="filters"><select id="fp"><option value="">كل المشاريع</option></select><select id="fs"><option value="">كل الحالات</option><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select><input type="date" id="ff" title="من"><input type="date" id="ft" title="إلى"><input id="q" placeholder="بحث..."></div>
+ <div class="bar2"><button class="btn sm" id="exp">⬇ Excel/CSV</button><button class="btn sm alt" id="prt">🖨 طباعة</button><button class="btn sm alt" id="bk">نسخة احتياطية</button><label class="btn sm alt">استيراد<input type="file" id="imp" accept=".json" hidden></label></div>
+ <div class="scroll"><table class="lt" id="tbl"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الساعات</th><th>الأجور</th><th>المواد</th><th>معدات</th><th>الإجمالي</th><th>الحالة</th><th>العمل</th><th></th></tr></thead><tbody></tbody></table></div></div>
+</section>
+<section id="rep" class="pane" hidden>
+ <div class="panel"><h3>ملخص حسب المشروع</h3><div id="sum"></div></div>
+ <div class="panel"><h3>ملخص شهري</h3><div class="scroll"><table class="lt"><thead><tr><th>الشهر</th><th>عدد اليوميات</th><th>الأجور</th><th>المواد</th><th>معدات</th><th>الإجمالي</th></tr></thead><tbody id="mon"></tbody></table></div></div>
+</section>
 </main>
+<div class="toast" id="toast" hidden></div>
+<div class="modal" id="authModal" hidden><div class="box">
+ <h3>تسجيل الدخول للمزامنة</h3><p class="mut">سجّل دخولك لتظهر يومياتك على كل أجهزتك.</p>
+ <button class="btn google" id="gBtn">تسجيل الدخول بحساب Google</button>
+ <p class="mut c">أو بالبريد الإلكتروني</p>
+ <input id="aMail" type="email" placeholder="Email" dir="ltr"><input id="aPass" type="password" placeholder="Password" dir="ltr">
+ <p class="err" id="aMsg"></p>
+ <div class="act"><button class="btn" id="aIn">دخول</button><button class="btn warm" id="aUp">إنشاء حساب</button><button class="btn alt" id="aX">إغلاق</button></div></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
 <script src="app.js"></script></body></html>
