@@ -181,3 +181,4 @@ label{color:#334155}
 .tot3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.tot3 div{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:12px;text-align:center}.tot3 span{display:block;font-size:12.5px;color:#64748b}.tot3 b{font-size:20px;color:#0f172a}.tot3 .rem b{color:#c2410c}
 .leg i[style*="ffffff40"]{background:#cbd5e1!important}
 .dt{fill:#0f172a!important}
+.modal .lt th,.modal .lt td{padding:8px 5px;font-size:13px}.modal .lt .rb{padding:4px 8px}.modal .scroll{overflow-x:auto}
