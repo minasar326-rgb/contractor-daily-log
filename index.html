@@ -1,54 +1,26 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>استوديو اليوميات | نظام يوميات شركة المقاولات</title>
+<title>يوميات المشرف | إدارة مواقع البناء والعمال</title>
 <link rel="stylesheet" href="style.css"></head><body>
 <div class="bg"><i></i><i></i><i></i></div>
 <header class="top">
- <div class="brand"><div class="logo">🏗️</div><div><h1>استوديو اليوميات</h1><p>سجّل يوميات مواقع العمل وتابع المصروفات لحظة بلحظة</p></div></div>
- <div class="hbtns"><span id="sync" class="pill">● محلي</span><button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button></div>
+ <div class="brand"><div class="logo">🏗️</div><div><h1>يوميات المشرف</h1><p>عمال وحضور ودفعات كل موقع في مكان واحد</p></div></div>
+ <div class="hbtns"><button id="backBtn" class="ghost" hidden>← كل المواقع</button><span id="siteName" class="pill sname" hidden></span><span id="sync" class="pill">● محلي</span><button id="authBtn" class="ghost">☁ تسجيل الدخول للمزامنة</button></div>
 </header>
-<nav class="tabs"><button class="on" data-t="dash">لوحة التحكم</button><button data-t="add" id="tabAdd">+ يومية جديدة</button><button data-t="list">اليوميات</button><button data-t="rep">التقارير</button></nav>
+<nav class="tabs" id="tabs">
+ <button data-t="sites" class="on">المواقع</button><button data-t="dash">ملخص</button><button data-t="workers">العمال</button><button data-t="att">الحضور</button><button data-t="pay">الدفعات</button><button data-t="exp">المصروفات</button><button data-t="rep">التقرير</button>
+</nav>
 <main>
-<section id="dash" class="pane">
- <div class="hero"><div><h2>أهلاً بك 👷</h2><p>سجّل عمال الموقع وساعات العمل والأجور والمواد، وشوف إجمالي كل مشروع في ثواني. بياناتك تتزامن على كل أجهزتك.</p><button class="btn light" id="heroBtn">+ تسجيل يومية جديدة</button></div></div>
- <div class="stats" id="cards"></div>
- <div class="charts"><div class="gc"><h3>المصروفات · آخر 6 أشهر</h3><div id="barC"></div></div><div class="gc"><h3>توزيع المصروفات</h3><div id="donC"></div></div></div>
- <h3 class="h3">أحدث اليوميات</h3><div class="panel scroll"><table class="lt"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الإجمالي</th><th>الحالة</th></tr></thead><tbody id="recent"></tbody></table></div>
-</section>
-<section id="add" class="pane" hidden>
- <div class="panel"><h3 id="fTitle">تسجيل يومية</h3>
- <form id="f"><div class="grid">
- <div><label>التاريخ *</label><input type="date" id="date" required></div>
- <div><label>المشروع / الموقع *</label><input id="project" list="plist" required placeholder="مثال: عمارة الحي الثالث"></div><datalist id="plist"></datalist>
- <div><label>اسم المشرف</label><input id="sup" placeholder="اختياري"></div>
- <div><label>عدد العمال</label><input type="number" id="workers" min="0" value="0" inputmode="numeric"></div>
- <div><label>ساعات العمل</label><input type="number" id="hours" min="0" step="0.5" value="8" inputmode="decimal"></div>
- <div><label>الحالة</label><select id="status"><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select></div>
- <div><label>أجور العمالة</label><input type="number" id="wages" min="0" step="any" value="0" inputmode="decimal"></div>
- <div><label>مصروفات مواد</label><input type="number" id="materials" min="0" step="any" value="0" inputmode="decimal"></div>
- <div><label>معدات / نقل</label><input type="number" id="equip" min="0" step="any" value="0" inputmode="decimal"></div>
- <div class="full"><label>وصف العمل المنفذ *</label><textarea id="work" required rows="3"></textarea></div>
- <div class="full"><label>ملاحظات</label><input id="notes"></div></div>
- <div class="act"><button class="btn" id="saveBtn">💾 حفظ اليومية</button><button type="button" class="btn alt" id="cancelBtn" hidden>إلغاء التعديل</button></div></form></div>
-</section>
-<section id="list" class="pane" hidden>
- <div class="panel"><div class="filters"><select id="fp"><option value="">كل المشاريع</option></select><select id="fs"><option value="">كل الحالات</option><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select><input type="date" id="ff" title="من"><input type="date" id="ft" title="إلى"><input id="q" placeholder="بحث..."></div>
- <div class="bar2"><button class="btn sm" id="exp">⬇ Excel/CSV</button><button class="btn sm alt" id="prt">🖨 طباعة</button><button class="btn sm alt" id="bk">نسخة احتياطية</button><label class="btn sm alt">استيراد<input type="file" id="imp" accept=".json" hidden></label></div>
- <div class="scroll"><table class="lt" id="tbl"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الساعات</th><th>الأجور</th><th>المواد</th><th>معدات</th><th>الإجمالي</th><th>الحالة</th><th>العمل</th><th></th></tr></thead><tbody></tbody></table></div></div>
-</section>
-<section id="rep" class="pane" hidden>
- <div class="panel"><h3>ملخص حسب المشروع</h3><div id="sum"></div></div>
- <div class="panel"><h3>ملخص شهري</h3><div class="scroll"><table class="lt"><thead><tr><th>الشهر</th><th>عدد اليوميات</th><th>الأجور</th><th>المواد</th><th>معدات</th><th>الإجمالي</th></tr></thead><tbody id="mon"></tbody></table></div></div>
-</section>
+<section id="sites" class="pane"></section>
+<section id="dash" class="pane" hidden></section>
+<section id="workers" class="pane" hidden></section>
+<section id="att" class="pane" hidden></section>
+<section id="pay" class="pane" hidden></section>
+<section id="exp" class="pane" hidden></section>
+<section id="rep" class="pane" hidden></section>
 </main>
 <div class="toast" id="toast" hidden></div>
-<div class="modal" id="authModal" hidden><div class="box">
- <h3>تسجيل الدخول للمزامنة</h3><p class="mut">سجّل دخولك لتظهر يومياتك على كل أجهزتك.</p>
- <button class="btn google" id="gBtn">تسجيل الدخول بحساب Google</button>
- <p class="mut c">أو بالبريد الإلكتروني</p>
- <input id="aMail" type="email" placeholder="Email" dir="ltr"><input id="aPass" type="password" placeholder="Password" dir="ltr">
- <p class="err" id="aMsg"></p>
- <div class="act"><button class="btn" id="aIn">دخول</button><button class="btn warm" id="aUp">إنشاء حساب</button><button class="btn alt" id="aX">إغلاق</button></div></div></div>
+<div class="modal" id="mdl" hidden><div class="box" id="mbox"></div></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
