@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام يوميات شركة المقاولات</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>🏗️ نظام يوميات شركة المقاولات</h1><div class="hbtns"><button id="exp">تصدير Excel/CSV</button><button id="prt">طباعة</button></div></header>
+<main>
+<section class="cards" id="cards"></section>
+<section class="box"><h2>إضافة يومية</h2>
+<form id="f"><div class="grid">
+<div><label>التاريخ</label><input type="date" id="date" required></div>
+<div><label>المشروع / الموقع</label><input id="project" list="plist" required placeholder="مثال: عمارة الحي الثالث"></div><datalist id="plist"></datalist>
+<div><label>عدد العمال</label><input type="number" id="workers" min="0" value="0"></div>
+<div><label>ساعات العمل</label><input type="number" id="hours" min="0" step="0.5" value="8"></div>
+<div><label>أجور العمالة</label><input type="number" id="wages" min="0" step="any" value="0"></div>
+<div><label>مصروفات مواد ومعدات</label><input type="number" id="materials" min="0" step="any" value="0"></div>
+<div><label>الحالة</label><select id="status"><option>جارٍ</option><option>مكتمل</option><option>متوقف</option></select></div>
+<div class="full"><label>وصف العمل المنفذ</label><textarea id="work" required></textarea></div>
+<div class="full"><label>ملاحظات</label><input id="notes"></div></div>
+<div class="act"><button class="btn">حفظ اليومية</button></div></form></section>
+<section class="box"><h2>اليوميات</h2>
+<div class="filters"><select id="fp"><option value="">كل المشاريع</option></select><input type="date" id="ff"><input type="date" id="ft"><input id="q" placeholder="بحث..."></div>
+<div class="scroll"><table id="tbl"><thead><tr><th>التاريخ</th><th>المشروع</th><th>العمال</th><th>الساعات</th><th>الأجور</th><th>المواد</th><th>الإجمالي</th><th>الحالة</th><th>العمل</th><th></th></tr></thead><tbody></tbody></table></div></section>
+<section class="box"><h2>ملخص حسب المشروع</h2><div id="sum"></div></section>
+</main>
+<script src="app.js"></script></body></html>
